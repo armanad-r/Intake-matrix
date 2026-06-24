@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arman's Intake Matrix</title>
+  <!-- Links to your separate CSS file -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Removed the star and made the entire title bold -->
+<h1><strong>ARMAN'S INTAKE AND UNDERWRITING MATRIX</strong></h1>
+<p class="subtitle">Jacob Realty | Standardized operational pipeline</p>
+
+<!-- PART 1: CORE LEAD PROFILE -->
+<div class="card">
+  <h3>👤 Part 1: Core Lead Profile</h3>
+  <div class="grid-3">
+    <div>
+      <label for="leadName">Full Name</label>
+      <input type="text" id="leadName" placeholder="e.g., Jane Doe">
+    </div>
+    <div>
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" placeholder="(617) 555-0100">
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="e.g., jane@example.com">
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <label for="dateContact">Date of First Contact</label>
+      <input type="date" id="dateContact">
+    </div>
+    <div>
+      <label for="source">Referral Source</label>
+      <select id="source" onchange="toggleOtherSource()">
+        <option value="Zillow">Zillow</option>
+        <option value="Facebook">Facebook</option>
+        <option value="Boston Pads">Boston Pads</option>
+        <option value="Craigslist">Craigslist</option>
+        <option value="Website">Website</option>
+        <option value="Walk-in">Walk-in</option>
+        <option value="Referral">Referral</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="otherSourceWrapper" style="display: none; margin-top: 14px;">
+    <label for="otherSourceDetails">Please specify "Other" Referral Source</label>
+    <input type="text" id="otherSourceDetails" placeholder="Where did you find us?">
+  </div>
+
+  <div style="margin-top: 14px;">
+    <label for="agentNotes">Agent Notes</label>
+    <textarea id="agentNotes" rows="3" placeholder="Type direct call notes here..."></textarea>
+  </div>
+</div>
+
+<!-- PART 2: RENTAL PREFERENCES -->
+<div class="card">
+  <h3>🏢 Part 2: Rental Preferences</h3>
+
+  <div style="margin-bottom: 14px;">
+    <label for="neighborhoods">Desired Area / Neighborhoods (Hold Ctrl or Cmd to select multiple)</label>
+    <select id="neighborhoods" multiple>
+      <option value="Allston-Brighton">Allston-Brighton</option>
+      <option value="Back Bay">Back Bay</option>
+      <option value="Bay Village">Bay Village</option>
+      <option value="Beacon Hill">Beacon Hill</option>
+      <option value="Charlestown">Charlestown</option>
+      <option value="Chinatown / Leather District">Chinatown / Leather District</option>
+      <option value="Dorchester">Dorchester</option>
+      <option value="Downtown">Downtown</option>
+      <option value="East Boston">East Boston</option>
+      <option value="Fenway-Kenmore">Fenway-Kenmore</option>
+      <option value="Hyde Park">Hyde Park</option>
+      <option value="Jamaica Plain">Jamaica Plain</option>
+      <option value="Mattapan">Mattapan</option>
+      <option value="Mission Hill">Mission Hill</option>
+      <option value="North End">North End</option>
+      <option value="Roslindale">Roslindale</option>
+      <option value="Roxbury">Roxbury</option>
+      <option value="South Boston">South Boston</option>
+      <option value="South End">South End</option>
+      <option value="West End">West End</option>
+      <option value="West Roxbury">West Roxbury</option>
+      <option value="Brookline">Brookline</option>
+      <option value="Cambridge">Cambridge</option>
+      <option value="Somerville">Somerville</option>
+      <option value="Newton">Newton</option>
+      <option value="Chelsea">Chelsea</option>
+      <option value="Watertown">Watertown</option>
+      <option value="Quincy">Quincy</option>
+    </select>
+  </div>
+
+  <div class="grid-3">
+    <div>
+      <label for="propType">Property Type</label>
+      <select id="propType">
+        <option value="Apartment">Apartment</option>
+        <option value="Condo">Condo</option>
+        <option value="House">House</option>
+        <option value="Townhome">Townhome</option>
+      </select>
+    </div>
+    <div>
+      <label for="bedsBaths">Beds / Baths Needed</label>
+      <select id="bedsBaths">
+        <option value="Studio / 1 Bath">Studio / 1 Bath</option>
+        <option value="1 Bed / 1 Bath">1 Bed / 1 Bath</option>
+        <option value="2 Bed / 1 Bath">2 Bed / 1 Bath</option>
+        <option value="2 Bed / 2 Bath">2 Bed / 2 Bath</option>
+        <option value="3 Bed / 1.5 Bath">3 Bed / 1.5 Bath</option>
+        <option value="3 Bed / 2 Bath">3 Bed / 2 Bath</option>
+        <option value="4+ Beds / Multi-Bath">4+ Beds / Multi-Bath</option>
+      </select>
+    </div>
+    <div>
+      <label for="moveInDate">Desired Move-In Date</label>
+      <input type="date" id="moveInDate">
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <label for="minBudget">Minimum Budget Range ($/month)</label>
+      <input type="number" id="minBudget" value="1000">
+    </div>
+    <div>
+      <label for="maxBudget">Maximum Budget Range ($/month)</label>
+      <input type="number" id="maxBudget" value="4000">
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <label for="mustHaves">Must-Have Features</label>
+      <input type="text" id="mustHaves" placeholder="e.g., In-unit laundry, central air">
+    </div>
+    <div>
+      <label for="niceToHaves">Nice-to-Have Features</label>
+      <input type="text" id="niceToHaves" placeholder="e.g., Balcony, stainless steel">
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top: 14px;">
+    <div>
+      <label for="hasPets">Do they have pets?</label>
+      <select id="hasPets" onchange="togglePetDetails()">
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+      </select>
+      <input type="text" id="petDetails" placeholder="Type, breed, weight" style="display: none; margin-top: 6px;">
+    </div>
+    <div>
+      <label for="hasCar">Do they have a car?</label>
+      <select id="hasCar" onchange="toggleCarDetails()">
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+      </select>
+      <!-- Added dynamic car count and state wrapper -->
+      <div id="carDetailsWrapper" style="display: none; margin-top: 6px;">
+        <input type="number" id="carCount" placeholder="How many cars?" min="1" style="margin-bottom: 6px;">
+        <input type="text" id="carState" placeholder="License plate state(s)">
+      </div>
+    </div>
+    <div>
+      <label for="noiseTolerance">Noise Tolerance</label>
+      <select id="noiseTolerance">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-top: 14px;">
+    <div>
+      <label for="floorPreference">Floor Preference</label>
+      <input type="text" id="floorPreference" placeholder="e.g., 3rd floor, top floor">
+    </div>
+    <div>
+      <label for="viewPreference">View Preference</label>
+      <input type="text" id="viewPreference" placeholder="e.g., Courtyard, skyline">
+    </div>
+    <div>
+      <label for="commuteLocation">Commute Location (Work/School)</label>
+      <input type="text" id="commuteLocation" placeholder="e.g., Downtown Financial District">
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top: 14px;">
+    <div>
+      <label for="luxuryProperty">Luxury Property? (Y/N)</label>
+      <select id="luxuryProperty">
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+      </select>
+    </div>
+    <div>
+      <label for="incomeVerified">Income Verified? (Y/N)</label>
+      <select id="incomeVerified">
+        <option value="No">No</option>
+        <option value="Yes">Yes</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<!-- PART 3: OCCUPANT MATRIX -->
+<div class="card">
+  <h3>👥 Part 3: Occupants & Financial Profiles</h3>
+  <label for="tenantCount" style="margin-bottom: 12px;">How many people are going to be living here?</label>
+  <select id="tenantCount" onchange="generateTenantFields()" style="width: 220px;">
+    <option value="1">1 Person</option>
+    <option value="2">2 People</option>
+    <option value="3">3 People</option>
+    <option value="4">4 People</option>
+    <option value="5">5 People</option>
+    <option value="6">6 People</option>
+  </select>
+
+  <div id="tenantContainer" style="margin-top: 20px;"></div>
+</div>
+
+<!-- ACTIONS -->
+<div style="margin-bottom: 24px;">
+  <button class="btn-calc" onclick="calculateUnderwriting()">Calculate Pre-Qualification & Generate Dossier</button>
+  <button class="btn-save" onclick="saveDataToCSV()">💾 Save Complete Lead File to Computer (CSV)</button>
+</div>
+
+<!-- PART 4: RESULTS -->
+<div id="outputCard" class="card" style="display: none;">
+  <h3>📊 Part 4: Prequalification Calculator</h3>
+  <div class="grid-4" style="margin-bottom: 20px;">
+    <div>
+      <span class="metric-label">Total Household Monthly Income</span>
+      <span id="outTotalIncome" class="metric-value">0.00</span>
+    </div>
+    <div>
+      <span class="metric-label">Monthly Rent Budget</span>
+      <span id="outRentBudget" class="metric-value">0.00</span>
+    </div>
+    <div>
+      <span class="metric-label">Rent-to-Income Ratio</span>
+      <span id="outRatio" class="metric-value">0.0%</span>
+    </div>
+    <div>
+      <span class="metric-label">Income Multiplier</span>
+      <span id="outMultiplier" class="metric-value">0.00x</span>
+    </div>
+  </div>
+
+  <div class="grid-3" style="border-top: 1px solid var(--divider); padding-top: 16px; margin-bottom: 24px;">
+    <div><strong>Meets 3x Income Requirement?:</strong> <span id="chkIncome"></span></div>
+    <div><strong>Credit Requirement Met?:</strong> <span id="chkCredit"></span></div>
+    <div><strong>Pre-Qualified Status Grade:</strong> <span id="chkQualified"></span></div>
+  </div>
+
+  <div style="margin-top: 16px;">
+    <label for="perspectivePlaces">📍 Target Matching Asset Inventory (Optional Links/Addresses)</label>
+    <textarea id="perspectivePlaces" rows="2" placeholder="e.g., 1. Boston - South End, 2. Boston - Back Bay Portfolio"></textarea>
+  </div>
+
+  <label style="margin-top: 20px;">📋 Formatted Document Card (Copy Target)</label>
+  <div class="result-box" id="dossierText"></div>
+</div>
+
+<!-- Links to your separate JS file -->
+<script src="script.js"></script>
+</body>
+
+</html>
